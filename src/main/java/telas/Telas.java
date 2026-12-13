@@ -1,0 +1,200 @@
+package telas;
+
+import com.googlecode.lanterna.SGR;
+import com.googlecode.lanterna.Symbols;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.SwingTerminalFrame;
+
+import javax.swing.JFrame;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.awt.Font;
+import com.googlecode.lanterna.terminal.swing.SwingTerminalFontConfiguration;
+
+
+public class Telas {
+	private static Screen screen;
+    private static TextGraphics tg;
+    private static int largura;
+    private static int altura;
+    //private static String msg ="\"Tamanho atual: \" + largura + \" colunas x \" + altura + \" linhas | Pressione qualquer tecla para sair...\"";
+	
+	public static int [] telaPrincipal (String msg) throws IOException, InterruptedException {
+		
+    	// Define a fonte e o tamanho (ex: 22). Use sempre fontes monoespaçadas!
+    	Font fonte = new Font("Consolas", Font.PLAIN, 18);
+    	SwingTerminalFontConfiguration configFonte = SwingTerminalFontConfiguration.newInstance(fonte);
+
+    	Terminal terminal = new DefaultTerminalFactory()
+    	        .setTerminalEmulatorFontConfiguration(configFonte)
+    	        .createTerminal();
+        // Se estiver rodando na janela simulada (Swing), já inicia maximizada
+        if (terminal instanceof SwingTerminalFrame frame) {
+            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            Thread.sleep(250); // Aguarda a janela terminar de maximizar
+        }
+
+        screen = new TerminalScreen(terminal);
+        screen.startScreen();
+        screen.setCursorPosition(null);
+        
+        TerminalSize tamanho = screen.getTerminalSize();
+        largura = tamanho.getColumns();
+        altura = tamanho.getRows();
+        int dimensoes [] = {largura,altura};
+       
+
+        // Desenha pela primeira vez
+        limparTela(screen);
+        if (screen.doResizeIfNecessary() != null) {
+            limparTela(screen);
+        }
+        
+        tg.setForegroundColor(TextColor.ANSI.WHITE);
+        desenharBorda(tg, 0, 0, largura, altura, msg);
+        tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+        tg.putString(largura/2 - 10, 0, " ÁRVORE GENEALÓGICA ",SGR.BOLD);
+        
+        return dimensoes;
+        
+        /*
+        // Loop principal: aguarda tecla para sair e redesenha se a janela mudar de tamanho
+         while (true) {
+            // Verifica se o usuário maximizou ou redimensionou a janela
+            if (screen.doResizeIfNecessary() != null) {
+                limparTela(screen);
+            }
+            
+            // Verifica se alguma tecla foi pressionada (sem travar o loop)
+            KeyStroke tecla = screen.pollInput();
+            if (tecla != null) {
+                break; // Sai ao pressionar qualquer tecla
+            } 
+
+            Thread.sleep(50); // Evita uso excessivo de CPU
+        }*/
+
+        //screen.stopScreen();  
+    }
+	
+	public static void limparTela(Screen screen) throws IOException {
+        // 1. Descobre o tamanho atual da tela (colunas e linhas)
+        TerminalSize tamanho = screen.getTerminalSize();
+        largura = tamanho.getColumns();
+        altura = tamanho.getRows();
+
+        tg = screen.newTextGraphics();
+
+        // 2. Preenche 100% da tela atual com fundo azul
+        tg.setBackgroundColor(TextColor.ANSI.BLUE);
+        tg.fill(' ');
+        
+        screen.refresh();
+	}
+	
+	
+	public static void desenharBorda(TextGraphics tg, int x, int y, int largura, int altura, String msg) throws IOException {
+        int xFim = x + largura - 1;
+        int yFim = y + altura - 1;
+
+        tg.drawLine(x + 1, y, xFim - 1, y, Symbols.DOUBLE_LINE_HORIZONTAL);
+        tg.drawLine(x + 1, yFim, xFim - 1, yFim, Symbols.DOUBLE_LINE_HORIZONTAL);
+        tg.drawLine(x, y + 1, x, yFim - 1, Symbols.DOUBLE_LINE_VERTICAL);
+        tg.drawLine(xFim, y + 1, xFim, yFim - 1, Symbols.DOUBLE_LINE_VERTICAL);
+
+        tg.setCharacter(x, y, Symbols.DOUBLE_LINE_TOP_LEFT_CORNER);
+        tg.setCharacter(xFim, y, Symbols.DOUBLE_LINE_TOP_RIGHT_CORNER);
+        tg.setCharacter(x, yFim, Symbols.DOUBLE_LINE_BOTTOM_LEFT_CORNER);
+        tg.setCharacter(xFim, yFim, Symbols.DOUBLE_LINE_BOTTOM_RIGHT_CORNER);
+        
+        tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+        tg.putString(largura/2 - 10, 0, " ÁRVORE GENEALÓGICA ",SGR.BOLD);
+        
+        mostraMsg(2, altura-2, msg);
+
+    }
+	
+	private static void mostraMsg (int x, int y, String msg) throws IOException {
+		// 4. Mostra o tamanho total descoberto no rodapé da tela
+        tg.setBackgroundColor(TextColor.ANSI.BLUE);
+        tg.setForegroundColor(TextColor.ANSI.WHITE);
+        tg.putString(x, y, msg);
+        screen.refresh();
+	}
+	
+	public static void escreverNaTela (String msg, int x, int y, List<String> lista) throws IOException, InterruptedException {
+		limparTela(screen);
+		desenharBorda(tg,0,0,largura,altura,msg);
+		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+		int indice = -1;
+		for (String var:lista) {
+			y+=1; 
+			if (indice > 0) {
+				tg.putString(x, y+1,"<" + indice + "> "+ var,SGR.BOLD);
+			}
+			else {
+				tg.putString(x, y+1,var,SGR.BOLD);
+			}
+			indice +=1;
+		}
+		screen.refresh();
+	}
+	
+	
+	public static String lerOpcao(int x, int y) throws IOException {
+	    StringBuilder entrada = new StringBuilder();
+
+	    // Posiciona o cursor inicialmente em (x, y)
+	    screen.setCursorPosition(new TerminalPosition(x, y));
+	    screen.refresh();
+
+	    while (true) {
+	        KeyStroke tecla = screen.readInput();
+	        KeyType tipo = tecla.getKeyType();
+
+	        // 1. ENTER: confirma a escolha (só aceita se houver pelo menos 1 dígito)
+	        if (tipo == KeyType.Enter && !entrada.isEmpty()) {
+	            screen.setCursorPosition(null);
+	            screen.refresh();
+	            return entrada.toString();
+	        }
+
+	        // 2. BACKSPACE: apaga o último dígito digitado
+	        if (tipo == KeyType.Backspace && !entrada.isEmpty()) {
+	            entrada.deleteCharAt(entrada.length() - 1);
+	            int posX = x + entrada.length();
+
+	            tg.putString(posX, y, " "); // Limpa o caractere na tela
+	            screen.setCursorPosition(new TerminalPosition(posX, y));
+	            screen.refresh();
+	        }
+
+	        // 3. CARACTERE: aceita apenas dígitos (0 a 9)
+	        if (tipo == KeyType.Character) {
+	            char c = tecla.getCharacter();
+	            if (Character.isDigit(c)) {
+	                int posX = x + entrada.length();
+	                entrada.append(c);
+
+	                tg.putString(posX, y, String.valueOf(c), SGR.BOLD);
+	                screen.setCursorPosition(new TerminalPosition(posX + 1, y));
+	                screen.refresh();
+	            }
+	        }
+	    }
+	}
+	
+	public static void fecharTela() throws IOException {
+		screen.stopScreen();
+	}
+}

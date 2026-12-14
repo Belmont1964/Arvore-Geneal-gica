@@ -43,18 +43,7 @@ public class App {
 				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
 				Telas.escreverNaTela(msg, 10, 4, nomes);
 				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;				
-				/*
-				if (nomes.get(choice).equals("VOLTAR")) {
-					System.out.println(nomes.get(choice)+ " " + choice);
-				}
-				else {
-					for (Pessoa aux : pessoas) {
-						if (nomes.get(choice).equals(aux.getNome())) {
-							System.out.println(nomes.get(choice)+ " " + choice);
-						}
-					}
-				}
-				*/
+				
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
@@ -62,7 +51,6 @@ public class App {
 						}
 					}
 				}
-				
 			}
 			
 			

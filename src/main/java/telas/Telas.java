@@ -29,6 +29,12 @@ public class Telas {
     private static int altura;
     //private static String msg ="\"Tamanho atual: \" + largura + \" colunas x \" + altura + \" linhas | Pressione qualquer tecla para sair...\"";
 	
+    
+    /*
+	 =========================================
+	 METODO PARA INICIALIZAR VARIÁVEIS DA TELA 
+	 =========================================
+	 */
 	public static int [] telaPrincipal (String msg) throws IOException, InterruptedException {
 		
     	// Define a fonte e o tamanho (ex: 22). Use sempre fontes monoespaçadas!
@@ -84,10 +90,28 @@ public class Telas {
             Thread.sleep(50); // Evita uso excessivo de CPU
         }*/
 
-        //screen.stopScreen();  
+        //screen.stopScreen();     
     }
 	
-	public static void limparTela(Screen screen) throws IOException {
+	
+	/*
+	 =========================
+	 METODO PARA LIMPAR A TELA 
+	 =========================
+	 */
+	public static void cls (String msg) throws IOException {
+		limparTela(screen);
+		desenharBorda(tg,0,0,largura,altura,msg);
+	}
+	
+	
+	
+	/*
+	 =========================
+	 METODO PARA LIMPAR A TELA 
+	 =========================
+	 */
+	private static void limparTela(Screen screen) throws IOException {
         // 1. Descobre o tamanho atual da tela (colunas e linhas)
         TerminalSize tamanho = screen.getTerminalSize();
         largura = tamanho.getColumns();
@@ -103,7 +127,12 @@ public class Telas {
 	}
 	
 	
-	public static void desenharBorda(TextGraphics tg, int x, int y, int largura, int altura, String msg) throws IOException {
+	/*
+	 ====================================
+	 METODO PARA DESENHAR A BORDA DA TELA 
+	 ====================================
+	 */
+	private static void desenharBorda(TextGraphics tg, int x, int y, int largura, int altura, String msg) throws IOException {
         int xFim = x + largura - 1;
         int yFim = y + altura - 1;
 
@@ -124,6 +153,13 @@ public class Telas {
 
     }
 	
+	
+	
+	/*
+	 ===================================================
+	 METODO PARA ESCREVER UMA MENSAGEM NO RODAPÉ DA TELA 
+	 ===================================================
+	 */
 	private static void mostraMsg (int x, int y, String msg) throws IOException {
 		// 4. Mostra o tamanho total descoberto no rodapé da tela
         tg.setBackgroundColor(TextColor.ANSI.BLUE);
@@ -132,11 +168,18 @@ public class Telas {
         screen.refresh();
 	}
 	
+	
+	/*
+	 ==================================
+	 METODO PARA ESCREVER DADOS NA TELA 
+	 ==================================
+	 */
 	public static void escreverNaTela (String msg, int x, int y, List<String> lista) throws IOException, InterruptedException {
-		limparTela(screen);
-		desenharBorda(tg,0,0,largura,altura,msg);
+		cls(msg);
 		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
 		int indice = -1;
+		int init = y+2;
+		
 		for (String var:lista) {
 			y+=1; 
 			if (indice > 0) {
@@ -151,6 +194,11 @@ public class Telas {
 	}
 	
 	
+	/*
+	 ========================================
+	 METODO PARA DIGITAR UMA ESCOLHA NUMÉRICA 
+	 ========================================
+	 */
 	public static String lerOpcao(int x, int y) throws IOException {
 	    StringBuilder entrada = new StringBuilder();
 
@@ -194,7 +242,65 @@ public class Telas {
 	    }
 	}
 	
+	
+	/*
+	 ====================================
+	 METODO PARA ENCERRAR E FECHAR A TELA 
+	 ====================================
+	 */
 	public static void fecharTela() throws IOException {
 		screen.stopScreen();
+	}
+	
+	
+	/*
+	 ==================================
+	 METODO PARA DIGITAR STRNGS NA TELA 
+	 ==================================
+	 */
+	public static String digitarTexto(String msg, String label, int posY) throws IOException {
+		int x = 20; 
+		tg.setForegroundColor(TextColor.ANSI.WHITE);
+		if (posY == 10) {
+			tg.putString(x, posY-2, "INLUIR PESSOAS");
+		}
+		tg.putString(x,posY,label,SGR.BOLD);
+		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);		
+		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+		screen.refresh();
+		StringBuilder sb = new StringBuilder();
+			    
+	    while (true) {
+	    	KeyStroke tecla = screen.readInput();
+	    	KeyType tipo = tecla.getKeyType();
+	    	
+	    	// 1. ENTER: confirma a escolha (só aceita se houver pelo menos 1 dígito)
+	    	if (tipo == KeyType.Enter && !sb.isEmpty()) {
+	    		screen.setCursorPosition(null);
+	    		screen.refresh();
+	    		return sb.toString();
+	    	}
+	    	
+	    	//2. BACKSPACE
+	    	else if (tipo == KeyType.Backspace && !sb.isEmpty()) {
+	    		sb.deleteCharAt(sb.length()-1);
+	    		x-=1;
+	    		tg.setForegroundColor(TextColor.ANSI.BLUE);
+	    		tg.putString(label.length()+x, posY, " ");
+	    		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+	    		screen.refresh();	    		
+	    	}
+	    	
+	    	//3. ENTRADA
+	    	else {
+	    		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+	    		tg.putString(label.length()+x, posY, String.valueOf(tecla.getCharacter()),SGR.BOLD);
+	    		sb.append(tecla.getCharacter());
+	    		x+=1;
+	    		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+	    		screen.refresh();
+	    	}  	
+	    }
+		
 	}
 }

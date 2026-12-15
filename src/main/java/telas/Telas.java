@@ -156,15 +156,15 @@ public class Telas {
 	
 	
 	/*
-	 ===================================================
-	 METODO PARA ESCREVER UMA MENSAGEM NO RODAPÉ DA TELA 
-	 ===================================================
+	 =========================================
+	 METODO PARA ESCREVER UMA MENSAGEM NA TELA 
+	 =========================================
 	 */
-	private static void mostraMsg (int x, int y, String msg) throws IOException {
+	public static void mostraMsg (int x, int y, String msg) throws IOException {
 		// 4. Mostra o tamanho total descoberto no rodapé da tela
         tg.setBackgroundColor(TextColor.ANSI.BLUE);
         tg.setForegroundColor(TextColor.ANSI.WHITE);
-        tg.putString(x, y, msg);
+        tg.putString(x, y, msg,SGR.BOLD);
         screen.refresh();
 	}
 	
@@ -174,21 +174,25 @@ public class Telas {
 	 METODO PARA ESCREVER DADOS NA TELA 
 	 ==================================
 	 */
-	public static void escreverNaTela (String msg, int x, int y, List<String> lista) throws IOException, InterruptedException {
+	public static void escreverNaTela (String msg, int x, int y, List<String> lista, int max) throws IOException, InterruptedException {
 		cls(msg);
 		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
 		int indice = -1;
 		int init = y+2;
 		
-		for (String var:lista) {
-			y+=1; 
+		for (String var:lista) {	 
 			if (indice > 0) {
-				tg.putString(x, y+1,"<" + indice + "> "+ var,SGR.BOLD);
+				if (y > max) {  // CONTROLE DE PAGINAÇÃO PARA NÃO VAZAR A PÁGINA
+					y = init;
+					x = x+35;						
+				}
+				tg.putString(x, y+1,"<" + indice + "> "+ var,SGR.BOLD);	
 			}
 			else {
 				tg.putString(x, y+1,var,SGR.BOLD);
 			}
 			indice +=1;
+			y+=1;
 		}
 		screen.refresh();
 	}
@@ -258,15 +262,15 @@ public class Telas {
 	 METODO PARA DIGITAR STRNGS NA TELA 
 	 ==================================
 	 */
-	public static String digitarTexto(String msg, String label, int posY) throws IOException {
-		int x = 20; 
+	public static String digitarTexto(String msg, String label, int posX, int posY) throws IOException {
+		//int x = 20; 
 		tg.setForegroundColor(TextColor.ANSI.WHITE);
 		if (posY == 10) {
-			tg.putString(x, posY-2, "INLUIR PESSOAS");
+			tg.putString(posX, posY-2, msg);
 		}
-		tg.putString(x,posY,label,SGR.BOLD);
+		tg.putString(posX,posY,label,SGR.BOLD);
 		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);		
-		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+		screen.setCursorPosition(new TerminalPosition(label.length()+posX, posY));
 		screen.refresh();
 		StringBuilder sb = new StringBuilder();
 			    
@@ -284,20 +288,20 @@ public class Telas {
 	    	//2. BACKSPACE
 	    	else if (tipo == KeyType.Backspace && !sb.isEmpty()) {
 	    		sb.deleteCharAt(sb.length()-1);
-	    		x-=1;
+	    		posX-=1;
 	    		tg.setForegroundColor(TextColor.ANSI.BLUE);
-	    		tg.putString(label.length()+x, posY, " ");
-	    		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+	    		tg.putString(label.length()+posX, posY, " ");
+	    		screen.setCursorPosition(new TerminalPosition(label.length()+posX, posY));
 	    		screen.refresh();	    		
 	    	}
 	    	
 	    	//3. ENTRADA
 	    	else {
 	    		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
-	    		tg.putString(label.length()+x, posY, String.valueOf(tecla.getCharacter()),SGR.BOLD);
+	    		tg.putString(label.length()+posX, posY, String.valueOf(tecla.getCharacter()),SGR.BOLD);
 	    		sb.append(tecla.getCharacter());
-	    		x+=1;
-	    		screen.setCursorPosition(new TerminalPosition(label.length()+x, posY));
+	    		posX+=1;
+	    		screen.setCursorPosition(new TerminalPosition(label.length()+posX, posY));
 	    		screen.refresh();
 	    	}  	
 	    }

@@ -22,28 +22,25 @@ public class App {
 		do {
 			// ArrayList <String> lista = new ArrayList();
 			List<String> lista = new ArrayList<>(List.of("ESCOLHA","","CONSULTAR PESSOAS", "INCLUIR PESSOAS",
-					"EXCLUIR PESSOAS", "MONTAR ÁRVORE","SAIR"));
+					"EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO","EDITAR NOME / DATA NASCIMENTO","SAIR"));
 			String msg = "FAÇA SUA OPÇÃO";
 			
-			Telas.escreverNaTela(msg, 80, 8, lista);
+			Telas.escreverNaTela(msg, 80, 8, lista, altura-5);
 			decisao = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2));
 						
 			System.out.println(decisao);
 			System.out.println(dimensoes[0]+ " "+ dimensoes[1]);
 			
+			
+			
 			//  LISTAR AS PESSOAS DISPONIVEIS
-			if (decisao == 1) {				
-				ArrayList <String> nomes = new ArrayList();
-				nomes.add("PESSOAS DISPONÍVEIS:");
-				nomes.add("");
-				for (Pessoa var:pessoas) {
-					nomes.add(var.getNome());
-				}
-				nomes.add("VOLTAR");
-				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
-				Telas.escreverNaTela(msg, 10, 4, nomes);
-				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;				
+			if (decisao == 1) {		
+				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
 				
+				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				
+				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
@@ -54,32 +51,139 @@ public class App {
 			}
 			
 			
+			
 			// INCLUIR PESSOAS NO ARQUIVO
-			if (decisao == 2) {
-				msg = "DIGITE O NOME DA PESSOA";
+			if (decisao == 2) {			
+				msg = "INCLUIR PESSOAS";
 				String label = "NOME: ";
 				Telas.cls("");
-				String nome = Telas.digitarTexto(msg, label, 10);
+				String nome = Telas.digitarTexto(msg, label,20, 10);
 				
-				msg = "DIGITE A DATA DO NASCIMENTO NO FORMATO dd/mm/aaaa: ";
+				
 				label = "DATA DE NASCIMENTO (dd/MM/aaaa): ";
-				String nasc = Telas.digitarTexto(msg, label, 11);
+				String nasc = Telas.digitarTexto(msg, label,20, 11);
 				
-				msg = "DIGITE NOME DO PAI ";
-				label = "NOME DO PAI: ";
+				/*
+				msg = "DIGITE NOME DO PAI. CASO NÃO SAIBA DIGITE:  DESCONHECIDO ";
+				label = "NOME DO PAI (OU DESCONHECIDO): ";
 				String pai = Telas.digitarTexto(msg, label, 12);
 				
-				msg = "DIGITE NOME DA MÃE ";
-				label = "NOME DA MÃE: ";
+				msg = "DIGITE NOME DA MÃE. CASO NÃO SAIBA DIGITE:  DESCONHECIDO  ";
+				label = "NOME DA MÃE (OU DESCONHECIDO): ";
 				String mae = Telas.digitarTexto(msg, label, 13);
+				*/
 				
+				Pessoa pessoa = new Pessoa(nome, nasc);
+				pessoas.add(pessoa);
+							
 				System.out.println (nome);
 				System.out.println (nasc);
-				System.out.println (pai);
-				System.out.println (mae);
+				//System.out.println (pai);
+				//System.out.println (mae);
 			}
 			
+			
+			// EXCLUIR PESSOAS
+			if (decisao == 3) {
+				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
+				
+				msg = "ESCOLHA UMA PESSOA PARA EXCLUIR DO ARQUIVO OU VOLTAR AO MENU PRINCIPAL: ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				
+				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						if (nomes.get(choice).equals(aux.getNome())) {
+							pessoas.remove(aux);
+							System.out.println("Excluído: "+ nomes.get(choice)+ " " + choice);
+							break;
+						}
+					}
+				}
+				
+			}
+			
+			
+			//  INCLUIR/ALTERAR RELACIONAMENTO
+			if (decisao == 4) {
+				Pessoa filho = null;
+				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
+				msg = "ESCOLHER A 1ª PESSOA (FILHO/FILHA): ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				
+				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						if (nomes.get(choice).equals(aux.getNome())) {
+							filho = aux;
+							System.out.println("FILHO: "+nomes.get(choice)+ " " + choice);
+						}
+					}
+				}
+				
+				msg = "ESCOLHA O NOME DO PAI OU 0 SE FOR DESCONHECIDO: ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				filho.setPai(null);
+				choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						if (nomes.get(choice).equals(aux.getNome())) {
+							Pessoa pai = aux;
+							filho.setPai(pai.getNome());
+							System.out.println("PAI: "+nomes.get(choice)+ " " + choice);
+						}
+					}
+				}
+				
+				msg = "ESCOLHA O NOME DA MÃE OU 0 SE FOR DESCONHECIDO: ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				filho.setMae(null);
+				choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						if (nomes.get(choice).equals(aux.getNome())) {
+							Pessoa mae = aux;
+							filho.setMae(mae.getNome());
+							System.out.println("MÃE: "+nomes.get(choice)+ " " + choice);
+						}
+					}					
+				}			
+			}
+			
+			
+			//EDITAR NOME OU DATA DE NASCIMENTO
 			if (decisao == 5) {
+				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
+				msg = "ESCOLHER A PESSOA: ";
+				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				
+				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						if (nomes.get(choice).equals(aux.getNome())) {
+							lista = new ArrayList<>(List.of("EDITAR NOME OU 0 SE ESTIVER CORRETO:"," ",aux.getNome()));
+							Telas.escreverNaTela("EDITAR DADOS", 10, 4, lista, altura-5);
+							String novoNome = Telas.digitarTexto("EDITAR NOME","", 10, 8);
+							if(!novoNome.equals("0")) {
+								aux.setNome(novoNome);
+							}
+							Telas.mostraMsg(10, 10, "EDITAR DATA DE NASCIMENTO atual "+aux.getNasc()+" OU 0 SE ESTIVER CORRETO:");
+							String novoNasc = Telas.digitarTexto("EDITAR DATA DE NASCIMENTO","", 10, 11);
+							if(!novoNasc.equals("0")) {
+								aux.setNasc(novoNasc);
+							}
+						}
+					}
+				}
+				
+			}
+			
+			
+			
+			//  SALVAR E SAIR
+			if (decisao == 6) {
+				Persistencia.gravarArquivo(pessoas);
+				exit = false;
 				Telas.fecharTela();
 			}
 		}while (exit);

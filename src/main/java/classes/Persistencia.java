@@ -1,7 +1,9 @@
 package classes;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,6 +41,29 @@ public class Persistencia {
 		finally {
 	    	return pessoas;	
 		}
+    }
+    
+    
+    public static void gravarArquivo(ArrayList<Pessoa> pessoas) {
+    	Path caminho = Path.of("dados","arquivo.txt");
+    	String linha;
+    	
+    	try(BufferedWriter bw = new BufferedWriter (new FileWriter(caminho.toFile()))){
+    		for (Pessoa var:pessoas) {
+    			linha = var.getNome() + "," +
+    					var.getNasc() + "," +
+    					var.getPai() + "," +
+    					var.getMae();
+    			bw.write(linha);
+    			bw.newLine();   			
+    		}
+    		System.out.println ("Dados gravados");
+    	}
+    	catch (IOException e) {
+    		System.out.println (e.getMessage());
+    	}
+    	
+    	
     }
    
 	

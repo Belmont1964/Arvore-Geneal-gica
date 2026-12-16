@@ -2,6 +2,22 @@ João Augusto Lousada Belmont,20/02/2003,José Augusto Ramos Belmont,Fernanda Lo
 Lícia Lousada Belmont,20/02/2003,José Augusto Ramos Belmont,Fernanda Lousada Costa Sousa Belmont
 José Augusto Ramos Belmont,29/03/1964,Joedir Sancho Belmont,Lizia Ramos Belmont
 Fernanda Lousada Costa Sousa Belmont,13/01/1965,Humberto Costa Sousa Filho,Maria Cecilia Lousada Costa Sousa
-Joedir Sancho Belmont,01/06/1929,null,null
-Lizia Ramos Belmont,22/07/1925,null,null
+Joedir Sancho Belmont,01/06/1929,Leoncio Baptista Belmont,Alice Sancho Lopes
+Lizia Ramos Belmont,22/07/1925,João Coelho Ramos,Antonieta Marques Ramos
 Antonio Luiz Ramos Belmont,01/02/1967,Joedir Sancho Belmont,Lizia Ramos Belmont
+Leoncio Baptista Belmont,null,null,null
+Alice Sancho Lopes,null,null,null
+Maria Cecilia Lousada Costa Sousa,02/11/1940,Alcebíades Valente,Edith D'Alamo Lousada
+Humberto Costa Sousa Filho,05/10/1939,Humberto Costa Sousa,Noemi Ferraz Costa Sousa
+Edith D'Alamo Lousada,11/11/1911,Sebastião Lousada,Genoveva D'Alamo Lousada
+Alcebíades Valente,null,null,null
+Noemi Ferraz Costa Sousa,null,null,null
+Humberto Costa Sousa,null,null,null
+Sebastião Lousada,null,null,null
+Genoveva D'Alamo Lousada,null,null,null
+João Coelho Ramos,24/06/1869,José Coelho Ramos,Floriana Gomes Coelho
+José Coelho Ramos,null,null,null
+Floriana Gomes Coelho,null,null,null
+Antonieta Marques Ramos,30/06/1884,José Marques,Amélia Gomes Marques
+Amélia Gomes Marques,null,null,null
+José Marques,null,null,null

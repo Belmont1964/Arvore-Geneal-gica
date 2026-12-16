@@ -60,7 +60,7 @@ public class App {
 				String nome = Telas.digitarTexto(msg, label,20, 10);
 				
 				
-				label = "DATA DE NASCIMENTO (dd/MM/aaaa): ";
+				label = "DATA DE NASCIMENTO (dd/MM/aaaa) OU 0 SE NÃO SOUBER: ";
 				String nasc = Telas.digitarTexto(msg, label,20, 11);
 				
 				/*
@@ -72,6 +72,9 @@ public class App {
 				label = "NOME DA MÃE (OU DESCONHECIDO): ";
 				String mae = Telas.digitarTexto(msg, label, 13);
 				*/
+				if (nasc == "0") {
+					nasc = null;
+				}
 				
 				Pessoa pessoa = new Pessoa(nome, nasc);
 				pessoas.add(pessoa);
@@ -174,8 +177,7 @@ public class App {
 							}
 						}
 					}
-				}
-				
+				}				
 			}
 			
 			

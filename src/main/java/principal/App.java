@@ -25,7 +25,7 @@ public class App {
 					"EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO","EDITAR NOME / DATA NASCIMENTO","SAIR"));
 			String msg = "FAÇA SUA OPÇÃO";
 			
-			Telas.escreverNaTela(msg, 80, 8, lista, altura-5);
+			Telas.escreverNaTela(msg, largura/2 - 10, 8, lista, altura-5);
 			decisao = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2));
 						
 			System.out.println(decisao);
@@ -38,7 +38,7 @@ public class App {
 				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
 				
 				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
-				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+				Telas.escreverNaTela(msg, 5, 4, nomes, altura-5);
 				
 				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
 				if (!nomes.get(choice).equals("VOLTAR")) {
@@ -170,7 +170,7 @@ public class App {
 							if(!novoNome.equals("0")) {
 								aux.setNome(novoNome);
 							}
-							Telas.mostraMsg(10, 10, "EDITAR DATA DE NASCIMENTO atual "+aux.getNasc()+" OU 0 SE ESTIVER CORRETO:");
+							Telas.mostraMsg(10, 10, "EDITAR DATA DE NASCIMENTO ATUAL "+aux.getNasc()+" OU 0 SE ESTIVER CORRETO:");
 							String novoNasc = Telas.digitarTexto("EDITAR DATA DE NASCIMENTO","", 10, 11);
 							if(!novoNasc.equals("0")) {
 								aux.setNasc(novoNasc);

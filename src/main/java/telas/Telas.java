@@ -26,9 +26,7 @@ public class Telas {
 	private static Screen screen;
     private static TextGraphics tg;
     private static int largura;
-    private static int altura;
-    //private static String msg ="\"Tamanho atual: \" + largura + \" colunas x \" + altura + \" linhas | Pressione qualquer tecla para sair...\"";
-	
+    private static int altura;	 
     
     /*
 	 =========================================
@@ -102,6 +100,7 @@ public class Telas {
 	public static void cls (String msg) throws IOException {
 		limparTela(screen);
 		desenharBorda(tg,0,0,largura,altura,msg);
+		//desenharBorda(tg,largura-30,1,29,5,"");
 	}
 	
 	
@@ -146,6 +145,7 @@ public class Telas {
         tg.setCharacter(x, yFim, Symbols.DOUBLE_LINE_BOTTOM_LEFT_CORNER);
         tg.setCharacter(xFim, yFim, Symbols.DOUBLE_LINE_BOTTOM_RIGHT_CORNER);
         
+        
         tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
         tg.putString(largura/2 - 10, 0, " ÁRVORE GENEALÓGICA ",SGR.BOLD);
         
@@ -163,7 +163,7 @@ public class Telas {
 	public static void mostraMsg (int x, int y, String msg) throws IOException {
 		// 4. Mostra o tamanho total descoberto no rodapé da tela
         tg.setBackgroundColor(TextColor.ANSI.BLUE);
-        tg.setForegroundColor(TextColor.ANSI.WHITE);
+        tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
         tg.putString(x, y, msg,SGR.BOLD);
         screen.refresh();
 	}
@@ -184,7 +184,7 @@ public class Telas {
 			if (indice > 0) {
 				if (y > max) {  // CONTROLE DE PAGINAÇÃO PARA NÃO VAZAR A PÁGINA
 					y = init;
-					x = x+35;						
+					x = x+41;						
 				}
 				tg.putString(x, y+1,"<" + indice + "> "+ var,SGR.BOLD);	
 			}

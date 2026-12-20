@@ -5,6 +5,7 @@ import java.util.List;
 
 import classes.Persistencia;
 import classes.Pessoa;
+import services.Choice;
 import telas.Telas;
 
 
@@ -40,7 +41,9 @@ public class App {
 				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
 				Telas.escreverNaTela(msg, 5, 4, nomes, altura-5);
 				
-				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				
+				int choice = Choice.escolha(msg, nomes, largura, altura);
+																	
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
@@ -62,17 +65,8 @@ public class App {
 				
 				label = "DATA DE NASCIMENTO (dd/MM/aaaa) OU 0 SE NÃO SOUBER: ";
 				String nasc = Telas.digitarTexto(msg, label,20, 11);
-				
-				/*
-				msg = "DIGITE NOME DO PAI. CASO NÃO SAIBA DIGITE:  DESCONHECIDO ";
-				label = "NOME DO PAI (OU DESCONHECIDO): ";
-				String pai = Telas.digitarTexto(msg, label, 12);
-				
-				msg = "DIGITE NOME DA MÃE. CASO NÃO SAIBA DIGITE:  DESCONHECIDO  ";
-				label = "NOME DA MÃE (OU DESCONHECIDO): ";
-				String mae = Telas.digitarTexto(msg, label, 13);
-				*/
-				if (nasc == "0") {
+
+				if (nasc.equals("0")) {
 					nasc = null;
 				}
 				
@@ -81,8 +75,6 @@ public class App {
 							
 				System.out.println (nome);
 				System.out.println (nasc);
-				//System.out.println (pai);
-				//System.out.println (mae);
 			}
 			
 			
@@ -93,8 +85,18 @@ public class App {
 				msg = "ESCOLHA UMA PESSOA PARA EXCLUIR DO ARQUIVO OU VOLTAR AO MENU PRINCIPAL: ";
 				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
 				
-				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				int choice = Choice.escolha(msg, nomes, largura, altura);
+												
 				if (!nomes.get(choice).equals("VOLTAR")) {
+					for (Pessoa aux : pessoas) {
+						
+						if (nomes.get(choice).equals(aux.getPai())) {
+							aux.setPai(null);
+						}
+						if (nomes.get(choice).equals(aux.getMae())) {
+							aux.setMae(null);
+						}
+					}
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
 							pessoas.remove(aux);
@@ -114,7 +116,8 @@ public class App {
 				msg = "ESCOLHER A 1ª PESSOA (FILHO/FILHA): ";
 				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
 				
-				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				int choice = Choice.escolha(msg, nomes, largura, altura);
+				
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
@@ -122,35 +125,40 @@ public class App {
 							System.out.println("FILHO: "+nomes.get(choice)+ " " + choice);
 						}
 					}
-				}
 				
-				msg = "ESCOLHA O NOME DO PAI OU 0 SE FOR DESCONHECIDO: ";
-				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
-				filho.setPai(null);
-				choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
-				if (!nomes.get(choice).equals("VOLTAR")) {
-					for (Pessoa aux : pessoas) {
-						if (nomes.get(choice).equals(aux.getNome())) {
-							Pessoa pai = aux;
-							filho.setPai(pai.getNome());
-							System.out.println("PAI: "+nomes.get(choice)+ " " + choice);
+				
+					msg = "ESCOLHA O NOME DO PAI OU 0 SE FOR DESCONHECIDO: ";
+					Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+					filho.setPai(null);
+					
+					choice = Choice.escolha(msg, nomes, largura, altura);
+					
+					if (!nomes.get(choice).equals("VOLTAR")) {
+						for (Pessoa aux : pessoas) {
+							if (nomes.get(choice).equals(aux.getNome())) {
+								Pessoa pai = aux;
+								filho.setPai(pai.getNome());
+								System.out.println("PAI: "+nomes.get(choice)+ " " + choice);
+							}
+						}				
+					
+						msg = "ESCOLHA O NOME DA MÃE OU 0 SE FOR DESCONHECIDO: ";
+						Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+						filho.setMae(null);
+		
+						choice = Choice.escolha(msg, nomes, largura, altura);
+						
+						if (!nomes.get(choice).equals("VOLTAR")) {
+							for (Pessoa aux : pessoas) {
+								if (nomes.get(choice).equals(aux.getNome())) {
+									Pessoa mae = aux;
+									filho.setMae(mae.getNome());
+									System.out.println("MÃE: "+nomes.get(choice)+ " " + choice);
+								}
+							}					
 						}
 					}
 				}
-				
-				msg = "ESCOLHA O NOME DA MÃE OU 0 SE FOR DESCONHECIDO: ";
-				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
-				filho.setMae(null);
-				choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
-				if (!nomes.get(choice).equals("VOLTAR")) {
-					for (Pessoa aux : pessoas) {
-						if (nomes.get(choice).equals(aux.getNome())) {
-							Pessoa mae = aux;
-							filho.setMae(mae.getNome());
-							System.out.println("MÃE: "+nomes.get(choice)+ " " + choice);
-						}
-					}					
-				}			
 			}
 			
 			
@@ -160,13 +168,16 @@ public class App {
 				msg = "ESCOLHER A PESSOA: ";
 				Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
 				
-				int choice = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2)) + 1;								
+				int choice = Choice.escolha(msg, nomes, largura, altura);
+				
 				if (!nomes.get(choice).equals("VOLTAR")) {
+					String novoNome = null;
+					String nomeAntigo = nomes.get(choice);
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
 							lista = new ArrayList<>(List.of("EDITAR NOME OU 0 SE ESTIVER CORRETO:"," ",aux.getNome()));
 							Telas.escreverNaTela("EDITAR DADOS", 10, 4, lista, altura-5);
-							String novoNome = Telas.digitarTexto("EDITAR NOME","", 10, 8);
+							novoNome = Telas.digitarTexto("EDITAR NOME","", 10, 8);
 							if(!novoNome.equals("0")) {
 								aux.setNome(novoNome);
 							}
@@ -176,6 +187,15 @@ public class App {
 								aux.setNasc(novoNasc);
 							}
 						}
+					}
+					for (Pessoa aux : pessoas) {
+						if (aux.getPai().equals(nomeAntigo)) {
+							aux.setPai(novoNome);
+						}
+						if (aux.getMae().equals(nomeAntigo)) {
+							aux.setMae(novoNome);
+						}
+						
 					}
 				}				
 			}
@@ -192,3 +212,5 @@ public class App {
 	}
 
 }
+
+

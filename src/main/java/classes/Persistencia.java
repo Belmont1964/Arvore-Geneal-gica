@@ -26,11 +26,12 @@ public class Persistencia {
     		String linha;		
     		do {
     			linha = br.readLine();
-    			String campos [] = linha.split(",");
+    			String campos [] = linha.split(",");    			
     			String nome = campos [0].trim();
     			String nasc = campos [1].trim();
     			String pai = campos [2].trim();
     			String mae = campos [3].trim();
+
     			Pessoa pessoa = new Pessoa(nome, nasc, pai, mae);
     			pessoas.add(pessoa);
     		}while (linha != null);

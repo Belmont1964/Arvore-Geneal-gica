@@ -47,6 +47,7 @@ public class App {
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
+							Pessoa.montaArvore(pessoas, aux);
 							System.out.println(nomes.get(choice)+ " " + choice);
 						}
 					}

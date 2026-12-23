@@ -14,7 +14,7 @@ public class Pessoa {
 	private String pai;
 	private String mae;
 	
-	
+
 	public Pessoa(String nome, String nasc, String pai, String mae) {
 		this.nome = nome;
 		this.nasc = nasc;
@@ -126,45 +126,25 @@ public class Pessoa {
 							exit = true;
 						}
 					
-						if (pos%2 == 0) {	
-							for(Pessoa pessoa : pessoas) {
-								if (pai != null && !pai.equals("null") && pessoa.getNome().equals(pai)) {
-									aux.put(2*pos, pessoa);
-								}
-								else if (pai == null || pai.equals("null")) {
-									aux.put(2*pos, null);
-								}
-								
-								
-								if (mae != null && !mae.equals("null") && pessoa.getNome().equals(mae)) {
-									aux.put(2*pos+2, pessoa);	
-								}
-								else if (mae == null || mae.equals("null")){
-									aux.put(2*pos+2, null);
-								}
-								
+
+						for(Pessoa pessoa : pessoas) {
+							if (pai != null && !pai.equals("null") && pessoa.getNome().equals(pai)) {
+								aux.put(2*pos, pessoa);
+							}
+							else if (pai == null || pai.equals("null")) {
+								aux.put(2*pos, null);
+							}
+							
+							
+							if (mae != null && !mae.equals("null") && pessoa.getNome().equals(mae)) {
+								aux.put(2*pos+1, pessoa);	
+							}
+							else if (mae == null || mae.equals("null")){
+								aux.put(2*pos+1, null);
 							}
 							
 						}
-						else {
-							for(Pessoa pessoa : pessoas) {
-								if (pai != null && !pai.equals("null") && pessoa.getNome().equals(pai)) {
-									aux.put(2*pos-1, pessoa);
-								}
-								else if (pai == null || pai.equals("null")){
-									aux.put(2*pos-1, null);
-								}
-								
-								
-								if (mae != null && !mae.equals("null") && pessoa.getNome().equals(mae)) {
-									aux.put(2*pos+1, pessoa);
-								}
-								else if (mae == null || mae.equals("null")){
-									aux.put(2*pos+1, null);
-								}
-								
-							}
-						}
+
 					}
 				}						
 			}		

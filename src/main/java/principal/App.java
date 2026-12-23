@@ -22,8 +22,9 @@ public class App {
 		pessoas = Persistencia.lerArquivo();
 		do {
 			// ArrayList <String> lista = new ArrayList();
-			List<String> lista = new ArrayList<>(List.of("ESCOLHA","","CONSULTAR PESSOAS", "INCLUIR PESSOAS",
-					"EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO","EDITAR NOME / DATA NASCIMENTO","SAIR"));
+			List<String> lista = new ArrayList<>(List.of("ESCOLHA","","CONSULTAR PESSOAS",
+					"INCLUIR PESSOAS","EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO",
+					"EDITAR NOME / DATA NASCIMENTO","HELP","SAIR"));
 			String msg = "FAÇA SUA OPÇÃO";
 			
 			Telas.escreverNaTela(msg, largura/2 - 10, 8, lista, altura-5);
@@ -208,10 +209,89 @@ public class App {
 				}				
 			}
 			
+			if (decisao == 6) {
+				boolean exitHelp = true;
+				Telas.cls("TOQUE QUALQUER TECLA PARA CONTINUAR");
+				List<String> help = new ArrayList<>(List.of("AJUDA EM QUAL TÓPICO?","","CONSULTAR PESSOAS",
+						"INCLUIR PESSOAS","EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO",
+						"EDITAR NOME / DATA NASCIMENTO","SAIR DO HELP"));
+				msg = "FAÇA SUA OPÇÃO";
+				
+				Telas.escreverNaTela(msg, 2, 8, help, altura-5);
+				int escolha = Integer.parseInt(Telas.lerOpcao(msg.length()+4, altura -2));
+				
+				while (exitHelp) {
+					if (escolha == 1) {
+						Telas.mostraMsg(40, 9, "CONSULTAR PESSOAS");
+						Telas.mostraMsg(40, 11, "Escolha este tópico para ver as pessoas disponíveis no banco de dados");
+						Telas.mostraMsg(40, 12, "e, então escolher uma das pessoas para ver a árvore genealógica dela.");
+						Telas.mostraMsg(40, 14, "A escolha é feita digitando o número a frente de cada uma ou, se quiser");
+						Telas.mostraMsg(40, 15, "voltar ao menu principal, escolha o numero referente a VOLTAR na lista.");
+						Telas.mostraMsg(2, altura-2, "ESCOLHA UMA OPÇÃO: ");		
+						escolha = Integer.parseInt (Telas.lerOpcao(22, altura-2),10);
+						Telas.limpezaParcial(40, 9, largura - 2, 15);
+						
+					}
+					if (escolha == 2) {
+						Telas.mostraMsg(40, 9, "INCLUIR PESSOAS");
+						Telas.mostraMsg(40, 11, "Escolha este tópico para incluir novas pessoas no banco de dados com suas");
+						Telas.mostraMsg(40, 12, "respectivas datas de aniversário. Caso a data de aniversário seja");
+						Telas.mostraMsg(40, 13, "desconhecida, digite 0 (zero).");
+						Telas.mostraMsg(40, 15, "Repita a operação para cada pessoa que se deseja incluir no banco de dados.");
+						Telas.mostraMsg(2, altura-2, "ESCOLHA UMA OPÇÃO: ");
+						escolha = Integer.parseInt (Telas.lerOpcao(22, altura-2),10);
+						Telas.limpezaParcial(40, 9, largura - 2, 15);						
+						
+					}
+					if (escolha == 3) {
+						Telas.mostraMsg(40, 9, "EXCLUIR PESSOAS");
+						Telas.mostraMsg(40, 11, "Escolha este tópico para excuir pessoas do banco de dados com suas respectivas");
+						Telas.mostraMsg(40, 12, "datas de aniversário. Ao retirar uma pessoa do banco de dados o parentesco dela");
+						Telas.mostraMsg(40, 13, "com qualquer outra que já tenha sido feito será automaticamente desfeito. Caso");
+						Telas.mostraMsg(40, 14, "a pessoa seja reinserida posteriormente, o relacionamento deverá ser refeito.");
+						Telas.mostraMsg(40, 15, "Repita a operação para cada pessoa que se deseja excluir do banco de dados.");
+						Telas.mostraMsg(2, altura-2, "ESCOLHA UMA OPÇÃO: ");
+						escolha = Integer.parseInt (Telas.lerOpcao(22, altura-2),10);
+						Telas.limpezaParcial(40, 9, largura - 2, 15);						
+						
+					}
+					
+					if (escolha == 4) {
+						Telas.mostraMsg(40, 9, "NCLUIR/ALTERAR RELACIONAMENTO");
+						Telas.mostraMsg(40, 11, "Escolha este tópico para criar relacionamentos entre as pessoas a fim de que a ár-");
+						Telas.mostraMsg(40, 12, "vore possa ser montada a partir destes relacionamentos.");
+						Telas.mostraMsg(40, 13, "Siga os passos fazendo as escolhas como descrito no rodapé da página. A primeira");
+						Telas.mostraMsg(40, 14, "escolha deve ser o filho(a) que será relacionado, nos próximos passos, aos seus pais.");
+						Telas.mostraMsg(40, 15, "Na sequência é solicitado que se escolha o pai pela digitação do número correspon-");
+						Telas.mostraMsg(40, 16, "dente na tabela de nomes disponíveis, e, em seguida, escolha o nome da mãe.");
+						Telas.mostraMsg(2, altura-2, "ESCOLHA UMA OPÇÃO: ");
+						escolha = Integer.parseInt (Telas.lerOpcao(22, altura-2),10);
+						Telas.limpezaParcial(40, 9, largura - 2, 15);						
+						
+					}
+					
+					if (escolha == 5) {
+						Telas.mostraMsg(40, 9, "EDITAR NOME / DATA NASCIMENTO");
+						Telas.mostraMsg(40, 11, "Escolha este tópico para alterar o nome ou a data de nascimento de uma pessoa. Siga");
+						Telas.mostraMsg(40, 12, "as intruções no rodapé da página alterando o nome ou a data de nascimmento. Caso al-");
+						Telas.mostraMsg(40, 13, "gum dos campos esteja correto digite o 0 (zero) para confirmar.");
+						Telas.mostraMsg(40, 15, "Caso haja alteração no nome de alguma pessoa, os relacionamentos são refeitos automa-");
+						Telas.mostraMsg(40, 16, "ticamente, não necessitando refazê-los manualmente na opção própria para isso.");
+						Telas.mostraMsg(2, altura-2, "ESCOLHA UMA OPÇÃO: ");
+						escolha = Integer.parseInt (Telas.lerOpcao(22, altura-2),10);
+						Telas.limpezaParcial(40, 9, largura - 2, 15);									
+					}
+					
+					if (escolha == 6) {
+						exitHelp = false;
+					}
+				}
+				
+			}
 			
 			
 			//  SALVAR E SAIR
-			if (decisao == 6) {
+			if (decisao == 7) {
 				Persistencia.gravarArquivo(pessoas);
 				exit = false;
 				Telas.fecharTela();

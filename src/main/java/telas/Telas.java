@@ -127,6 +127,24 @@ public class Telas {
 	
 	
 	/*
+	 ======================================
+	 METODO PARA LIMPAR PARCIALMENTE A TELA 
+	 ======================================
+	 */
+	public static void limpezaParcial(int xInit, int yInit, int xFinal, int yFinal) throws IOException {
+        tg = screen.newTextGraphics();
+
+        // 2. Preenche tela atual com fundo azul
+        for (int x = xInit; x<= xFinal; x+=1) {
+        	for (int y = yInit; y <= yFinal; y+=1) {
+        		tg.setBackgroundColor(TextColor.ANSI.BLUE);
+        		tg.putString(x, y, " ",SGR.BOLD);
+        	}
+        }      
+        screen.refresh();
+	}
+	
+	/*
 	 ====================================
 	 METODO PARA DESENHAR A BORDA DA TELA 
 	 ====================================
@@ -359,6 +377,11 @@ public class Telas {
 			
 		}
 		screen.refresh();
+		travaTela();
+	}
+	
+	
+	public static void travaTela () throws IOException {
 		KeyStroke tecla = screen.readInput();
 	}
 

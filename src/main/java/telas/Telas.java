@@ -307,4 +307,59 @@ public class Telas {
 	    }
 		
 	}
+	/*
+	 ==================================
+	 METODO PARA MOSTRAR ARVORE NA TELA 
+	 ==================================
+	 */
+	public static void mostrarArvore (String msg, int x, int y, List<String> lista, int alturaMax) throws IOException, InterruptedException {
+		cls(msg);
+		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
+		int indice = 0;
+		int init = y+2;
+		int level = 1;
+		int exp = (int) (Math.log10(lista.size()) / Math.log10(2))-1; //limita o numero de gerações a ser impressa
+		
+		String [] ascendentes = {"FILHO","NETO","BISNETO","TRINETO","TETRANETO","PENTANETO",
+				"HEXANETO","HEPTANETO", "OCTANETO", "ENEANETO", "DECANETO"};
+		
+		for (String var:lista) {	 
+			if (indice > 0) {
+				if (y > alturaMax) {  // CONTROLE DE PAGINAÇÃO PARA NÃO VAZAR A PÁGINA
+					y = init;
+					x = x+41;						
+				}
+				
+				// printa cada pessoa da arvore
+				if (!var.equals("") && indice < Math.pow(2,level)){				
+					tg.putString(x, y, var,SGR.BOLD);	
+					y+=1;
+				}
+				
+				indice +=1; // avança para a proxima pessoa na arvore
+				
+				// verifica se houve mudança de nivel de geração
+				// cada geração diferente inicia com um indice que é potencia de 2
+				if (indice == Math.pow(2, level) && level <= exp) {
+					y+=1;
+					String ascendente = ascendentes[level-1];
+					tg.putString(x, y,"É "+ascendente+"(A) DE ",SGR.BOLD);
+					y+=1;
+					level+=1;
+				}
+
+			}	
+			//pula o primeiro elemento do vetor que vem vazio
+			else {
+				tg.putString(x, y,var,SGR.BOLD);
+				indice +=1;
+				y+=1;
+			}
+			screen.refresh();
+			
+		}
+		screen.refresh();
+		KeyStroke tecla = screen.readInput();
+	}
+
 }

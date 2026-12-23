@@ -37,6 +37,7 @@ public class App {
 			//  LISTAR AS PESSOAS DISPONIVEIS
 			if (decisao == 1) {		
 				ArrayList<String> nomes = Pessoa.listarNomes(pessoas);
+				List <String> arvore = new ArrayList<>();
 				
 				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
 				Telas.escreverNaTela(msg, 5, 4, nomes, altura-5);
@@ -47,8 +48,8 @@ public class App {
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
-							Pessoa.montaArvore(pessoas, aux);
-							System.out.println(nomes.get(choice)+ " " + choice);
+							arvore = Pessoa.montaArvore(pessoas, aux);
+							Telas.mostrarArvore("TECLE QUALQUER TECLA PARA SAIR", 3, 4, arvore, altura);
 						}
 					}
 				}
@@ -73,9 +74,6 @@ public class App {
 				
 				Pessoa pessoa = new Pessoa(nome, nasc);
 				pessoas.add(pessoa);
-							
-				System.out.println (nome);
-				System.out.println (nasc);
 			}
 			
 			
@@ -101,7 +99,16 @@ public class App {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
 							pessoas.remove(aux);
+							msg = "                                                                        ";
+							nomes = Pessoa.listarNomes(pessoas);
+							Telas.escreverNaTela(msg, 10, 4, nomes, altura-5);
+							Telas.mostraMsg(2,altura-2, "EXCLUÍDO COM SUCESSO");
 							System.out.println("Excluído: "+ nomes.get(choice)+ " " + choice);
+							try {
+							    Thread.sleep(5000); // pausa por 5 segundos
+							} catch (InterruptedException e) {
+							    Thread.currentThread().interrupt();
+							}
 							break;
 						}
 					}

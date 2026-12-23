@@ -3,6 +3,7 @@ package classes;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import telas.Telas;
@@ -77,7 +78,7 @@ public class Pessoa {
 		return nomes;		
 	}
 	
-	public static void montaArvore (ArrayList <Pessoa> pessoas, Pessoa p) {
+	public static List montaArvore (ArrayList <Pessoa> pessoas, Pessoa p) {
 		boolean exit = true;
 		Map <Integer, Pessoa> aux = new HashMap<>();
 		int exp = 0;
@@ -169,15 +170,27 @@ public class Pessoa {
 			}		
 		}
 		
+		List <String> pessoasNaArvore = new ArrayList<>();
+		pessoasNaArvore.add("");
 		
 		for (int k = 1; k < Math.pow(2, exp); k+=1) {
 			if (aux.get(k) != null) {
+				if (!aux.get(k).getNasc().equals("null")) {
+					pessoasNaArvore.add(aux.get(k).getNome()+" ("+aux.get(k).getNasc()+")");
+				}
+				else {
+					pessoasNaArvore.add(aux.get(k).getNome());
+				}
 				System.out.println (k + "   " + aux.get(k).getNome());
 			}
 			else {
+				pessoasNaArvore.add("");
 				System.out.println (k + "   " + null);
 			}
 		}
+		System.out.println("exp :"+exp);
+		return pessoasNaArvore;
+		
 		
 		
 	}

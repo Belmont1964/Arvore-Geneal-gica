@@ -42,14 +42,14 @@ public class App {
 				msg = "ESCOLHA UMA PESSOA PARA CRIAR A ÁRVORE GENEALÓGICA OU VOLTAR AO MENU PRINCIPAL: ";
 				Telas.escreverNaTela(msg, 5, 4, nomes, altura-5);
 				
-				
+				 
 				int choice = Choice.escolha(msg, nomes, largura, altura);
 																	
 				if (!nomes.get(choice).equals("VOLTAR")) {
 					for (Pessoa aux : pessoas) {
 						if (nomes.get(choice).equals(aux.getNome())) {
 							arvore = Pessoa.montaArvore(pessoas, aux);
-							Telas.mostrarArvore("TECLE QUALQUER TECLA PARA SAIR", 3, 4, arvore, altura);
+							Telas.mostrarArvore("TECLE QUALQUER TECLA PARA SAIR", 2, 2, arvore, altura-5);
 						}
 					}
 				}

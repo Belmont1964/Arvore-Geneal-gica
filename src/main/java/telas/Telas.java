@@ -316,18 +316,18 @@ public class Telas {
 		cls(msg);
 		tg.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
 		int indice = 0;
-		int init = y+2;
+		int init = y;
 		int level = 1;
 		int exp = (int) (Math.log10(lista.size()) / Math.log10(2))-1; //limita o numero de gerações a ser impressa
 		
 		String [] ascendentes = {"FILHO","NETO","BISNETO","TRINETO","TETRANETO","PENTANETO",
 				"HEXANETO","HEPTANETO", "OCTANETO", "ENEANETO", "DECANETO"};
 		
-		for (String var:lista) {	 
+		for (String var:lista) {
 			if (indice > 0) {
 				if (y > alturaMax) {  // CONTROLE DE PAGINAÇÃO PARA NÃO VAZAR A PÁGINA
-					y = init;
-					x = x+41;						
+					y = init+1;
+					x = x+51;						
 				}
 				
 				// printa cada pessoa da arvore

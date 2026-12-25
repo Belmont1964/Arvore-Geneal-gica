@@ -19,8 +19,8 @@ public class App {
 		int altura = dimensoes[1];
 		int decisao;
 		
-		pessoas = Persistencia.lerArquivo();
 		do {
+			pessoas = Persistencia.lerArquivo();
 			// ArrayList <String> lista = new ArrayList();
 			List<String> lista = new ArrayList<>(List.of("ESCOLHA","","CONSULTAR PESSOAS",
 					"INCLUIR PESSOAS","EXCLUIR PESSOAS", "INCLUIR/ALTERAR RELACIONAMENTO",
@@ -75,6 +75,7 @@ public class App {
 				
 				Pessoa pessoa = new Pessoa(nome, nasc);
 				pessoas.add(pessoa);
+				Persistencia.gravarArquivo(pessoas);
 			}
 			
 			
@@ -110,6 +111,7 @@ public class App {
 							} catch (InterruptedException e) {
 							    Thread.currentThread().interrupt();
 							}
+							Persistencia.gravarArquivo(pessoas);
 							break;
 						}
 					}
@@ -167,6 +169,7 @@ public class App {
 							}					
 						}
 					}
+					Persistencia.gravarArquivo(pessoas);
 				}
 			}
 			
@@ -203,9 +206,9 @@ public class App {
 						}
 						if (aux.getMae().equals(nomeAntigo)) {
 							aux.setMae(novoNome);
-						}
-						
+						}						
 					}
+					Persistencia.gravarArquivo(pessoas);
 				}				
 			}
 			

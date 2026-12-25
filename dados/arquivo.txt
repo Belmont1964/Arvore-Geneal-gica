@@ -11,8 +11,8 @@ Maria Cecilia Lousada Costa Sousa,02/11/1940,Alcebíades Valente,Edith D'Alamo L
 Humberto Costa Sousa Filho,05/10/1939,Humberto Costa Sousa,Noemi Ferraz Costa Sousa
 Edith D'Alamo Lousada,11/11/1911,Sebastião Lousada,Genoveva D'Alamo Lousada
 Alcebíades Valente,null,null,null
-Noemi Ferraz Costa Sousa,null,null,null
-Humberto Costa Sousa,null,null,null
+Noemi Ferraz Costa Sousa,null,Álvaro Ferraz de Abreu,Maria José Ferraz de Abreu
+Humberto Costa Sousa,null,Joaquim Costa Sousa,Angélica Costa Sousa
 Sebastião Lousada,null,null,null
 Genoveva D'Alamo Lousada,null,null,null
 João Coelho Ramos,24/06/1869,José Coelho Ramos,Floriana Gomes Coelho
@@ -26,3 +26,7 @@ Vinicius de Castro Belmont,11/04/2006,Antonio Luiz Ramos Belmont,Patrícia de Ca
 Patrícia de Castro Leite,23/02/1973,Jorge da Silva Leite,Geisa Maria de Castro
 Geisa Maria de Castro,null,null,null
 Jorge da Silva Leite,null,null,null
+Joaquim Costa Sousa,null,null,null
+Angélica Costa Sousa,null,null,null
+Maria José Ferraz de Abreu,null,null,null
+Álvaro Ferraz de Abreu,null,null,null
